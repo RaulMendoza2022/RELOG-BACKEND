@@ -28,7 +28,7 @@ public class FotoStorageService {
         this.fotosBasePath = fotosBasePath;
     }
 
-    public String guardarFoto(String fotoBase64, Integer dni, LocalDate fecha, LocalTime hora, Integer idUbicacion) {
+    public String guardarFoto(String fotoBase64, Integer dni, LocalDate fecha, LocalTime hora, Integer idHorario) {
         byte[] bytesImagen = decodificarBase64(fotoBase64);
 
         String anio = String.valueOf(fecha.getYear());
@@ -51,7 +51,7 @@ public class FotoStorageService {
             );
         }
 
-        String nombreArchivo = generarNombreArchivo(dni, fecha, hora, idUbicacion);
+        String nombreArchivo = generarNombreArchivo(dni, fecha, hora, idHorario);
         Path rutaArchivo = directorioDestino.resolve(nombreArchivo);
 
         try {
@@ -96,14 +96,14 @@ public class FotoStorageService {
         return trimmed;
     }
 
-    private String generarNombreArchivo(Integer dni, LocalDate fecha, LocalTime hora, Integer idUbicacion) {
+    private String generarNombreArchivo(Integer dni, LocalDate fecha, LocalTime hora, Integer idHorario) {
         String horaArchivo = hora.toString().replace(":", "-");
         String uuid = UUID.randomUUID().toString().substring(0, 8);
         return "asistencia_%d_%s_%s_%d_%s.jpg".formatted(
                 dni,
                 fecha,
                 horaArchivo,
-                idUbicacion,
+                idHorario,
                 uuid
         );
     }

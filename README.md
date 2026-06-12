@@ -50,7 +50,7 @@ curl -X POST http://localhost:8080/api/asistencias \
     "dni": 30111222,
     "fecha": "2026-06-08",
     "hora": "10:45:30",
-    "idUbicacion": 1,
+    "idHorario": 1,
     "fotoBase64": "/9j/4AAQSkZJRgABAQAAAQABAAD..."
   }'
 ```
@@ -61,9 +61,11 @@ Respuesta exitosa:
 {
   "idAsistencia": 15,
   "dni": 30111222,
+  "apellido": "PEREZ",
+  "nombre": "JUAN CARLOS",
   "fecha": "2026-06-08",
   "hora": "10:45:30",
-  "idUbicacion": 1,
+  "idHorario": 1,
   "foto": "2026/06/asistencia_30111222_2026-06-08_10-45-30_1_a7f3c9.jpg",
   "mensaje": "Asistencia registrada correctamente"
 }
@@ -71,7 +73,7 @@ Respuesta exitosa:
 
 ## Tabla ASISTENCIA
 
-La foto se guarda en disco y en MariaDB solo se persiste la ruta relativa en `FOTO`.
+La foto se guarda en disco y en MariaDB solo se persiste la ruta relativa en `FOTO`. El horario se persiste en `ID_HORARIO`; la tabla real no contiene `id_ubicacion`.
 
 Si la longitud actual `varchar(100)` no alcanza para las rutas generadas, aplicar manualmente esta migracion:
 
@@ -86,7 +88,7 @@ Consulta de verificacion:
 ```sql
 USE HOSPITAL;
 
-SELECT *
+SELECT ID_ASISTENCIA, DNI, FECHA, HORA, ID_HORARIO, FOTO
 FROM ASISTENCIA
 ORDER BY ID_ASISTENCIA DESC
 LIMIT 5;

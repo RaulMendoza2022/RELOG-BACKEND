@@ -36,6 +36,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(new ErrorResponse(ex.getErrorCode(), ex.getMessage()));
     }
 
+    @ExceptionHandler(EmpleadoNoExisteException.class)
+    public ResponseEntity<ErrorResponse> handleEmpleadoNoExiste(EmpleadoNoExisteException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse("EMPLEADO_NO_EXISTE", ex.getMessage()));
+    }
+
+    @ExceptionHandler(EmpleadoInactivoException.class)
+    public ResponseEntity<ErrorResponse> handleEmpleadoInactivo(EmpleadoInactivoException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse("EMPLEADO_INACTIVO", ex.getMessage()));
+    }
+
     @ExceptionHandler(FotoStorageException.class)
     public ResponseEntity<ErrorResponse> handleFotoStorage(FotoStorageException ex) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

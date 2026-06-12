@@ -33,12 +33,14 @@ CREATE TABLE ASISTENCIA (
   DNI int(8) NOT NULL,
   FECHA date NOT NULL,
   HORA time NOT NULL,
-  id_ubicacion int(4) NOT NULL,
+  ID_HORARIO int(4) NOT NULL,
   FOTO varchar(100) DEFAULT NULL,
   PRIMARY KEY (ID_ASISTENCIA),
   KEY DNI (DNI)
 );
 ```
+
+La tabla real no contiene `id_ubicacion`; el backend debe persistir el horario en `ASISTENCIA.ID_HORARIO` y no debe modificar automaticamente la estructura de la base.
 
 ## Configuracion
 

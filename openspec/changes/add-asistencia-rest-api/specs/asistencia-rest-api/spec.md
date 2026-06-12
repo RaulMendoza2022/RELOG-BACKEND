@@ -1,14 +1,14 @@
 ## ADDED Requirements
 
 ### Requirement: Registrar asistencia por API REST
-El sistema SHALL exponer `POST /api/asistencias` con `Content-Type: application/json` para recibir `dni`, `fecha`, `hora`, `idUbicacion` y `fotoBase64`.
+El sistema SHALL exponer `POST /api/asistencias` con `Content-Type: application/json` para recibir `dni`, `fecha`, `hora`, `idHorario` y `fotoBase64`.
 
 #### Scenario: Registro exitoso
 - **WHEN** el cliente envia un request valido a `POST /api/asistencias`
-- **THEN** el sistema responde `201 Created` con `idAsistencia`, `dni`, `fecha`, `hora`, `idUbicacion`, `foto` y `mensaje`
+- **THEN** el sistema responde `201 Created` con `idAsistencia`, `dni`, `fecha`, `hora`, `idHorario`, `foto` y `mensaje`
 
 ### Requirement: Validar request de asistencia
-El sistema SHALL validar que `dni`, `fecha`, `hora`, `idUbicacion` y `fotoBase64` sean obligatorios, que `dni` e `idUbicacion` sean positivos, y que `fotoBase64` no este vacio.
+El sistema SHALL validar que `dni`, `fecha`, `hora`, `idHorario` y `fotoBase64` sean obligatorios, que `dni` e `idHorario` sean positivos, y que `fotoBase64` no este vacio.
 
 #### Scenario: Request con campos faltantes o invalidos
 - **WHEN** el cliente envia campos faltantes, vacios o valores no positivos
@@ -36,14 +36,14 @@ El sistema SHALL crear automaticamente carpetas por anio y mes usando el formato
 - **THEN** el sistema crea el directorio antes de escribir la imagen
 
 ### Requirement: Guardar ruta relativa de foto
-El sistema SHALL guardar en `ASISTENCIA.FOTO` solo la ruta relativa de la foto con formato `yyyy/MM/asistencia_{dni}_{fecha}_{hora-normalizada}_{idUbicacion}_{uuid}.jpg`.
+El sistema SHALL guardar en `ASISTENCIA.FOTO` solo la ruta relativa de la foto con formato `yyyy/MM/asistencia_{dni}_{fecha}_{hora-normalizada}_{idHorario}_{uuid}.jpg`.
 
 #### Scenario: Persistencia sin ruta absoluta
 - **WHEN** se guarda una asistencia correctamente
 - **THEN** el campo `FOTO` no contiene la carpeta base absoluta y no contiene datos binarios de la imagen
 
 ### Requirement: Persistir en tabla ASISTENCIA existente
-El sistema SHALL mapear y persistir registros en la tabla existente `ASISTENCIA` usando las columnas `ID_ASISTENCIA`, `DNI`, `FECHA`, `HORA`, `id_ubicacion` y `FOTO`.
+El sistema SHALL mapear y persistir registros en la tabla existente `ASISTENCIA` usando las columnas `ID_ASISTENCIA`, `DNI`, `FECHA`, `HORA`, `ID_HORARIO` y `FOTO`.
 
 #### Scenario: Registro en MariaDB
 - **WHEN** el request valido se procesa correctamente

@@ -10,27 +10,27 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
-@Table(name = "ASISTENCIA")
+@Table(name = "`ASISTENCIA`")
 public class Asistencia {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID_ASISTENCIA")
+    @Column(name = "`ID_ASISTENCIA`")
     private Integer idAsistencia;
 
-    @Column(name = "DNI")
+    @Column(name = "`DNI`")
     private Integer dni;
 
-    @Column(name = "FECHA")
+    @Column(name = "`FECHA`")
     private LocalDate fecha;
 
-    @Column(name = "HORA")
+    @Column(name = "`HORA`")
     private LocalTime hora;
 
-    @Column(name = "id_ubicacion")
-    private Integer idUbicacion;
+    @Column(name = "`ID_HORARIO`")
+    private Integer idHorario;
 
-    @Column(name = "FOTO")
+    @Column(name = "`FOTO`")
     private String foto;
 
     public Integer getIdAsistencia() {
@@ -65,12 +65,12 @@ public class Asistencia {
         this.hora = hora;
     }
 
-    public Integer getIdUbicacion() {
-        return idUbicacion;
+    public Integer getIdHorario() {
+        return idHorario;
     }
 
-    public void setIdUbicacion(Integer idUbicacion) {
-        this.idUbicacion = idUbicacion;
+    public void setIdHorario(Integer idHorario) {
+        this.idHorario = idHorario;
     }
 
     public String getFoto() {

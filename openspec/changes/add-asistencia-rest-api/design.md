@@ -25,10 +25,10 @@ El backend se desarrolla en un directorio actualmente vacio. La tabla `ASISTENCI
 
 - Usar Spring Boot con arquitectura por capas (`controller`, `service`, `repository`, `entity`, `dto`, `exception`, `config`) para separar transporte HTTP, reglas de negocio, persistencia y almacenamiento de archivos.
 - Usar `LocalDate` y `LocalTime` en DTOs y entidad para mapear correctamente `date` y `time`.
-- Usar `@Column(name = "id_ubicacion")` para respetar el nombre mixto de la columna real.
+- Usar `@Column(name = "\`ID_HORARIO\`")` para respetar la columna real de MariaDB.
 - Usar `ddl-auto=none` para evitar cambios automaticos sobre una base existente.
 - Exponer credenciales solo mediante propiedades y variables de entorno. `application.properties` incluira placeholders con valores por defecto no sensibles.
-- Generar nombres de archivo con DNI, fecha, hora normalizada con guiones, ubicacion y un UUID corto para evitar colisiones.
+- Generar nombres de archivo con DNI, fecha, hora normalizada con guiones, horario y un UUID corto para evitar colisiones.
 - Limpiar prefijos `data:image/...;base64,` antes de decodificar para tolerar clientes que envien data URLs.
 - Tratar Base64 invalido como `400 Bad Request` y fallas de escritura o persistencia como `500 Internal Server Error`.
 - Proponer `ALTER TABLE ASISTENCIA MODIFY FOTO varchar(255) DEFAULT NULL;` como migracion documentada. No se ejecutara automaticamente.

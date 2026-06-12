@@ -1,5 +1,6 @@
 package com.marcador.backend.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -17,9 +18,10 @@ public record RegistrarAsistenciaRequest(
         @NotNull(message = "La hora es obligatoria")
         LocalTime hora,
 
-        @NotNull(message = "La ubicacion es obligatoria")
-        @Positive(message = "La ubicacion debe ser positiva")
-        Integer idUbicacion,
+        @JsonAlias("idUbicacion")
+        @NotNull(message = "El horario es obligatorio")
+        @Positive(message = "El horario debe ser positivo")
+        Integer idHorario,
 
         @NotBlank(message = "La foto es obligatoria")
         String fotoBase64

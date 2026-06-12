@@ -1,0 +1,4 @@
+- [x] 1. Actualizar especificacion para documentar `idHorario`, alias temporal `idUbicacion` y persistencia en `ASISTENCIA.ID_HORARIO`.
+- [x] 2. Cambiar entidad, DTOs y servicios para usar `idHorario/ID_HORARIO`.
+- [x] 3. Actualizar pruebas para request nuevo, alias viejo y validacion sin horario.
+- [x] 4. Ejecutar pruebas automatizadas relevantes.
